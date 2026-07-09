@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Raver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,500;1,600;1,700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-soft:#111111;
+    --text:#f2f0ea;
+    --text-dim:rgba(242,240,234,0.55);
+    --accent:#7a1420;
+    --accent-bright:#9c1c2b;
+    --line:rgba(242,240,234,0.14);
+    --line-bright:rgba(242,240,234,0.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+ 
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:90;
+    background:var(--bg);
+    padding:0 32px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .utility-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+    font-size:10.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+  .utility-left{display:flex;gap:26px;}
+  .utility-left a{transition:color .2s ease;}
+  .utility-left a:hover{color:var(--text);}
+  .utility-icons{display:flex;gap:18px;align-items:center;}
+  .utility-icons svg{width:15px;height:15px;stroke:var(--text-dim);fill:none;stroke-width:1.3;transition:stroke .2s ease;}
+  .utility-icons a:hover svg{stroke:var(--text);}
+  .top-row{
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    position:relative;
+    padding-top:20px;
+  }
+  .logo{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    letter-spacing:0.01em;
+    font-size:34px;
+    text-align:center;
+    color:var(--accent-bright);
+  }
+  nav.main-nav{
+    display:flex;
+    justify-content:center;
+    gap:60px;
+    padding:20px 0 16px;
+  }
+  nav.main-nav a{
+    font-size:12.5px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    position:relative;
+    padding-bottom:8px;
+    transition:color .25s ease;
+  }
+  nav.main-nav a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:100%;
+    height:1px;
+    background:var(--text);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .3s ease;
+  }
+  nav.main-nav a:hover{color:var(--text);}
+  nav.main-nav a:hover::after{transform:scaleX(1);}
+  .nav-search{
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--text-dim);
+    transition:color .25s ease;
+  }
+  .nav-search:hover{color:var(--text);}
+  .nav-search svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.3;}
+ 
+  /* ---------- SEARCH OVERLAY ---------- */
+  .search-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(6,6,6,0.97);
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding-top:120px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .35s ease;
+  }
+  .search-overlay.open{opacity:1;pointer-events:auto;}
+  .search-overlay input{
+    background:none;
+    border:none;
+    border-bottom:1px solid var(--line-bright);
+    color:var(--text);
+    font-family:'Cormorant Garamond', serif;
+    font-size:30px;
+    text-align:center;
+    width:min(560px, 80vw);
+    padding:10px 0;
+    letter-spacing:0.04em;
+  }
+  .search-overlay input:focus{outline:none;border-color:var(--accent-bright);}
+  .search-overlay input::placeholder{color:var(--text-dim);}
+  .search-suggestions{
+    margin-top:46px;
+    display:flex;
+    gap:46px;
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .search-suggestion-item{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    transition:transform .2s ease;
+  }
+  .search-suggestion-item:hover{transform:scale(1.05);}
+  .search-suggestion-item img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:6px;
+    border:1px solid var(--line);
+  }
+  .search-suggestion-item a{
+    color:var(--text);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .25s;
+  }
+  .search-suggestion-item a:hover{border-color:var(--accent-bright);}
+  .search-close{
+    position:absolute;
+    top:32px;right:34px;
+    background:none;border:none;
+    color:var(--text);
+    font-size:14px;
+    letter-spacing:0.14em;
+    cursor:pointer;
+    text-transform:uppercase;
+  }
+ 
+  /* ---------- HERO (ДЕВУШКА ТУТ, ТОЧНО ВИДНА) ---------- */
+  .hero{
+    position:relative;
+    height:82vh;
+    min-height:520px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    padding-bottom:70px;
+    /* САМА КАРТИНКА — ОБЫЧНЫЙ ФОН */
+    background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=1200&h=800&fit=crop&crop=center');
+    background-size: cover;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    border-bottom:1px solid var(--line);
+    /* Тёмная подложка сверху, чтобы текст читался */
+    background-blend-mode: multiply;
+    background-color: rgba(0,0,0,0.55);
+  }
+  .hero-text{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    max-width:90%;
+  }
+  .hero-eyebrow{
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--accent-bright);
+    margin-bottom:18px;
+  }
+  .hero-title{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:400;
+    font-size:clamp(34px, 5vw, 58px);
+    letter-spacing:0.02em;
+    line-height:1.15;
+  }
+  .hero-sub{
+    margin-top:18px;
+    font-size:13px;
+    letter-spacing:0.1em;
+    color:var(--text-dim);
+  }
+ 
+  /* ---------- CATEGORIES (2 колонки) ---------- */
+  section.categories{
+    padding:90px 32px 40px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .section-heading{
+    text-align:center;
+    font-size:12px;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:46px;
+    position:relative;
+  }
+  .section-heading::after{
+    content:'';
+    display:block;
+    width:36px;height:1px;
+    background:var(--accent-bright);
+    margin:16px auto 0;
+  }
+  .cat-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .cat-card{
+    background:var(--bg-soft);
+    position:relative;
+    height:420px;
+    display:flex;
+    align-items:flex-end;
+    padding:30px;
+    overflow:hidden;
+    background-size:cover;
+    background-position:center;
+  }
+  .cat-card::before{
+    content:'';
+    position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.9) 100%);
+    transition:transform .6s ease;
+    z-index:1;
+  }
+  .cat-card:hover::before{transform:scale(1.06);}
+  .cat-content{position:relative;z-index:2;}
+  .cat-name{
+    font-family:'Cormorant Garamond', serif;
+    font-size:28px;
+    letter-spacing:0.04em;
+  }
+  .cat-tag{
+    margin-top:8px;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+  }
+ 
+  /* ---------- FEATURED ---------- */
+  section.featured{
+    padding:90px 32px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .featured-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:28px;
+  }
+  .feat-card{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .feat-thumb{
+    height:220px;
+    background:linear-gradient(160deg, #151515, #0a0a0a 70%);
+    border:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .feat-thumb::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 70% 30%, rgba(122,20,32,0.28), transparent 60%);
+  }
+  .feat-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:17px;
+  }
+  .feat-link{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    border-bottom:1px solid transparent;
+    align-self:flex-start;
+    padding-bottom:2px;
+    transition:.25s;
+  }
+  .feat-link:hover{color:var(--text);border-color:var(--text);}
+ 
+  /* ---------- CUSTOMER CARE ---------- */
+  section.care{
+    background:var(--bg-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:80px 32px;
+    text-align:center;
+  }
+  .care-title{
+    font-family:'Cormorant Garamond', serif;
+    font-size:15px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    margin-bottom:36px;
+    color:var(--text-dim);
+  }
+  .care-links{
+    display:flex;
+    justify-content:center;
+    gap:52px;
+    flex-wrap:wrap;
+  }
+  .care-links a{
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text);
+    padding-bottom:8px;
+    border-bottom:1px solid transparent;
+    transition:.25s;
+  }
+  .care-links a:hover{border-color:var(--accent-bright);color:var(--accent-bright);}
+ 
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:70px 32px 30px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr repeat(3, 1fr);
+    gap:40px;
+    padding-bottom:50px;
+  }
+  .footer-col h4{
+    font-size:12px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:20px;
+    font-weight:400;
+  }
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{
+    font-size:13px;
+    color:var(--text);
+    opacity:0.85;
+    transition:.25s;
+  }
+  .footer-col a:hover{opacity:1;color:var(--accent-bright);}
+  .footer-logo{
+    font-family:'Cormorant Garamond', serif;
+    font-size:24px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .footer-desc{
+    font-size:12.5px;
+    color:var(--text-dim);
+    line-height:1.7;
+    max-width:280px;
+  }
+  .footer-bottom{
+    border-top:1px solid var(--line);
+    padding-top:26px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    font-size:11px;
+    letter-spacing:0.08em;
+    color:var(--text-dim);
+  }
+  .socials{display:flex;gap:18px;}
+  .socials a svg{width:15px;height:15px;stroke:var(--text-dim);fill:none;stroke-width:1.3;transition:.25s;}
+  .socials a:hover svg{stroke:var(--accent-bright);}
+ 
+  @media (max-width:900px){
+    .cat-grid{grid-template-columns:1fr;}
+    .featured-grid{grid-template-columns:repeat(2, 1fr);}
+    .footer-grid{grid-template-columns:repeat(2, 1fr);}
+    nav.main-nav{gap:34px;}
+    .search-suggestions{gap:24px;}
+    .search-suggestion-item img{width:60px;height:60px;}
+  }
+  @media (max-width:600px){
+    .hero{height:70vh;background-position: center 20%;}
+    .hero-title{font-size:28px;}
+    .search-suggestion-item img{width:50px;height:50px;}
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="utility-bar">
+    <div class="utility-left">
+      <a href="#">United States</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Services</a>
+    </div>
+    <div class="utility-icons">
+      <a href="#" aria-label="Избранное">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.6-9.1C.8 8.6 2 5 5.6 4.3 8 3.8 10 5 12 7.5 14 5 16 3.8 18.4 4.3 22 5 23.2 8.6 21.6 11.9 19 16.4 12 21 12 21z"/></svg>
+      </a>
+      <a href="#" aria-label="Аккаунт">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+      </a>
+      <a href="#" aria-label="Магазины">
+        <svg viewBox="0 0 24 24"><path d="M12 21s7-7.5 7-12a7 7 0 1 0-14 0c0 4.5 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="top-row">
+    <div class="logo">Maison Raver</div>
+  </div>
+  <nav class="main-nav">
+    <a href="#dresses">Dresses</a>
+    <a href="#sneakers">Sneakers for Her</a>
+    <button class="nav-search" id="searchBtn" aria-label="Поиск">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </nav>
+</header>
+ 
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="search-close" id="searchClose">Закрыть ✕</button>
+  <input type="text" placeholder="Что вы ищете?">
+  <div class="search-suggestions">
+    <div class="search-suggestion-item">
+      <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=150&h=150&fit=crop&crop=center" alt="Dresses">
+      <a href="#dresses">Dresses</a>
+    </div>
+    <div class="search-suggestion-item">
+      <img src="https://i5.walmartimages.com/seo/Vimisaoi-Fold-Over-Boots-nbsp-for-Women-nbsp-Knee-High-Boot-Wedge-Heel-Pull-on-Point-Almond-Toe-nbsp-Side-Zipper-Padlock-Design-Fashionable-Comfortab_c2d65e57-4971-43ca-924c-50d78bcfd031.27d3248ae93a9b3f7ce1eabd539a74f3.jpeg?odnHeight=200&odnWidth=200&odnBg=FFFFFF" alt="Sneakers for Her">
+      <a href="#sneakers">Sneakers for Her</a>
+    </div>
+    <div class="search-suggestion-item">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=150&h=150&fit=crop&crop=center" alt="Featured">
+      <a href="#featured">Featured</a>
+    </div>
+  </div>
+</div>
+ 
+<!-- HERO с девушкой -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Новая коллекция</div>
+    <div class="hero-title">Тишина формы,<br>сила детали</div>
+    <div class="hero-sub">MAISON RAVER — ОГРАНИЧЕННЫЙ ТИРАЖ</div>
+  </div>
+</section>
+ 
+<section class="categories" id="dresses">
+  <div class="section-heading">Коллекции</div>
+  <div class="cat-grid">
+    <div class="cat-card" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600&h=800&fit=crop&crop=center');">
+      <div class="cat-content">
+        <div class="cat-name">Dresses</div>
+        <div class="cat-tag">(Coming soon)</div>
+      </div>
+    </div>
+    <div class="cat-card" id="sneakers" style="background-image: url('https://i5.walmartimages.com/seo/Vimisaoi-Fold-Over-Boots-nbsp-for-Women-nbsp-Knee-High-Boot-Wedge-Heel-Pull-on-Point-Almond-Toe-nbsp-Side-Zipper-Padlock-Design-Fashionable-Comfortab_c2d65e57-4971-43ca-924c-50d78bcfd031.27d3248ae93a9b3f7ce1eabd539a74f3.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF');">
+      <div class="cat-content">
+        <div class="cat-name">Sneakers for Her</div>
+        <div class="cat-tag">(Coming soon)</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section class="featured" id="featured">
+  <div class="section-heading">Featured</div>
+  <div class="featured-grid">
+    <div class="feat-card">
+      <div class="feat-thumb"></div>
+      <div class="feat-title">Дом Raver: философия минимализма</div>
+      <a class="feat-link" href="#">Читать</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-thumb"></div>
+      <div class="feat-title">Материалы, из которых мы выбираем</div>
+      <a class="feat-link" href="#">Читать</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-thumb"></div>
+      <div class="feat-title">Ручная работа: взгляд изнутри</div>
+      <a class="feat-link" href="#">Читать</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-thumb"></div>
+      <div class="feat-title">Первая капсула: истоки</div>
+      <a class="feat-link" href="#">Читать</a>
+    </div>
+  </div>
+</section>
+ 
+<section class="care">
+  <div class="care-title">Customer Care</div>
+  <div class="care-links">
+    <a href="#">Contact Us</a>
+    <a href="#">Shipping</a>
+    <a href="#">Returns &amp; Exchanges</a>
+    <a href="#">Size Guide</a>
+    <a href="#">FAQ</a>
+  </div>
+</section>
+ 
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">Maison Raver</div>
+      <div class="footer-desc">Минималистичные силуэты и внимание к деталям. Ограниченные тиражи для тех, кто ценит тишину формы.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#dresses">Dresses</a></li>
+        <li><a href="#sneakers">Sneakers for Her</a></li>
+        <li><a href="#featured">Featured</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookies</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2026 Maison Raver. Все права защищены.</div>
+    <div class="socials">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+      <a href="#" aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 20c1-3 2-7 2-9a3 3 0 1 1 5 1c0 2-1 4-3 4"/></svg></a>
+      <a href="#" aria-label="Twitter/X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+    </div>
+  </div>
+</footer>
+ 
+<script>
+  const searchBtn = document.getElementById('searchBtn');
+  const searchOverlay = document.getElementById('searchOverlay');
+  const searchClose = document.getElementById('searchClose');
+ 
+  searchBtn.addEventListener('click', () => {
+    searchOverlay.classList.add('open');
+    setTimeout(() => searchOverlay.querySelector('input').focus(), 300);
+  });
+  searchClose.addEventListener('click', () => searchOverlay.classList.remove('open'));
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape') searchOverlay.classList.remove('open');
+  });
+</script>
+ 
+</body>
+</html>
